@@ -13,7 +13,7 @@ Crafting calculator is divided into multiple major components.
 * `RequestInProgress` is a tuple of `CraftingRequest` and *candidate crafting tasks that has yet been pushed onto the active crafting task queue of the context.
 
 
-Sometimes throughout the code base both *Crafting tasks* and *Resolvers* are represented using the word *resolver*. This is ambiguity is possibly due to how many resolvers would always provide exactly one crafting tasks for any given crafting request. When in doubt, look at the type of variable/return value. If it's an instance of `CraftingTask` then it's *Crafting tasks*, otherwise it'd be *Resolvers*. For the most time it'd be *Crafting tasks*.
+Sometimes throughout the code base both *Crafting tasks* and *Resolvers* are represented using the word *resolver*. This ambiguity is possibly due to how most resolvers would always provide exactly one crafting tasks for any given crafting request. When in doubt, look at the type of variable/return value. If it's an instance of `CraftingTask` then it's *Crafting tasks*, otherwise it'd be *Resolvers*. For the most time it'd be *Crafting tasks*.
 
 Now, to put these pieces together: 
 * When a newly created CraftingRequest is added to a crafting context, the context will ask each resolver to provide as many crafting tasks as this resolver can, then combine this task list and CraftingRequest itself to one instance of 
